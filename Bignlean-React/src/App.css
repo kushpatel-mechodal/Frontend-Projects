@@ -281,16 +281,16 @@ body {
 
 .wishlist_container {
   width: 100%;
-  max-width: 980px;
+  max-width: 1140px;
   margin: 0 auto;
   margin-bottom: 170px;
 }
 
-.cart_container {
+/* .cart_container {
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
-}
+} */
 
 /* product_path section */
 
