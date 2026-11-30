@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "./App.css";
-import Home from "./pages/Home.jsx";
+import { RouterProvider } from "react-router-dom";
+import router from "./Routes/AppRoutes.jsx";
 
 function App() {
   return (
     <>
-      <Home />
+      <RouterProvider router={router} />
     </>
   );
 }
