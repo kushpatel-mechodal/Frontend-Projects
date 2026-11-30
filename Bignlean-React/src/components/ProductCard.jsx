@@ -81,9 +81,10 @@ const ProductCard = ({product, showCartButton = true}) => {
           </div>
 
           {showCartButton && (
-            <button type="button" className="add_to_cart_btn">
+
+            <a href="/cart" className="add_to_cart_btn">
               Add To Cart
-            </button>
+            </a>
           )}
         </div>
       </div>

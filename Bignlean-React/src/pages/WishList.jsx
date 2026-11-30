@@ -8,7 +8,7 @@ const WishList = () => {
       <WishlistPath />
 
       <main>
-        <div className="wishlist_container">
+        <div className="container">
 
           <h2 className="wishlist_title">Wishlist</h2>
           <div className="product_grid">
