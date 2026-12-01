@@ -62,7 +62,7 @@ const Header = () => {
               <button
                 type="button"
                 className="header_action"
-                aria-label="Whishlist"
+                aria-label="notification"
               >
                 <img src={notification} alt="notification" />
               </button>
@@ -70,7 +70,7 @@ const Header = () => {
               <button
                 type="button"
                 className="header_action"
-                aria-label="Whishlist"
+                aria-label="shopping"
               >
                 <img src={shopping} alt="shopping" />
               </button>
@@ -101,7 +101,7 @@ const Header = () => {
 
       {/* category nevigation */}
 
-      <div className="category_nav">
+      <div className={`category_nav ${menuOpen ? "category_nav_open" : ""}`}>
         <nav className="category_name_inner">
           <div className="category_nav_item">
             <button type="button" className="category_nav_item active">

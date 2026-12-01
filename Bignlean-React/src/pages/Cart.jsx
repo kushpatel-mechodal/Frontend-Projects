@@ -1,7 +1,23 @@
+import { useState } from "react";
 import { CartPath } from "../components/ProductPath";
 import product_1 from "../assets/product_1.png";
+
 const Cart = () => {
   const suggestedProducts = [1, 2, 3];
+  const [quentity, setQuentity] = useState([1, 1, 1]);
+
+  const handleQuentity = (index, value) => {
+    const updated = [...quentity];
+
+    updated[index] += value;
+
+    if (updated[index] < 1) {
+      updated[index] = 1;
+    }
+
+    setQuentity(updated);
+  };
+
   return (
     <>
       <CartPath />
@@ -30,14 +46,24 @@ const Cart = () => {
 
                     <div className="cart_product_price">
                       <del>₹3,999.00</del>
-                      <strong>₹3,449.00</strong>
+                      <strong>₹{quentity[0] * 3449}</strong>
                       <span>Save ₹299</span>
                     </div>
 
                     <div className="cart_quantity">
-                      <button type="button">−</button>
-                      <span>01</span>
-                      <button type="button">+</button>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(0, -1)}
+                      >
+                        −
+                      </button>
+                      <span>{quentity[0]}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(0, 1)}
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
                   <button className="cart_delete_btn" type="button">
@@ -58,14 +84,24 @@ const Cart = () => {
 
                     <div className="cart_product_price">
                       <del>₹3,999.00</del>
-                      <strong>₹3,449.00</strong>
+                      <strong>₹{quentity[1] * 3449}</strong>
                       <span>Save ₹299</span>
                     </div>
 
                     <div className="cart_quantity">
-                      <button type="button">−</button>
-                      <span>01</span>
-                      <button type="button">+</button>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(1, -1)}
+                      >
+                        −
+                      </button>
+                      <span>{quentity[1]}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(1, 1)}
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
                   <button className="cart_delete_btn" type="button">
@@ -86,14 +122,24 @@ const Cart = () => {
 
                     <div className="cart_product_price">
                       <del>₹3,999.00</del>
-                      <strong>₹3,449.00</strong>
+                      <strong>₹{quentity[2] * 3449}</strong>
                       <span>Save ₹299</span>
                     </div>
 
                     <div className="cart_quantity">
-                      <button type="button">−</button>
-                      <span>01</span>
-                      <button type="button">+</button>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(2, -1)}
+                      >
+                        −
+                      </button>
+                      <span>{quentity[2]}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleQuentity(2, 1)}
+                      >
+                        +
+                      </button>
                     </div>
                   </div>
                   <button className="cart_delete_btn" type="button">
