@@ -2,7 +2,7 @@ import thunder from "../assets/Thunder.svg";
 import star from "../assets/star.svg";
 import bestseller from "../assets/bestseller_badge.svg";
 
-const ProductCard = ({product, showCartButton = true}) => {
+const ProductCard = ({product, showCartButton = true, liked, onWishlistToggle}) => {
   return (
     <>
       <div className="product_card" key={product.id}>
@@ -14,8 +14,9 @@ const ProductCard = ({product, showCartButton = true}) => {
               type="button"
               className="product_action_btn"
               aria-label="product wishlist"
+              onClick={onWishlistToggle}
             >
-              <i className="fa-regular fa-heart"></i>
+              <i className={liked ? "fa-solid fa-heart" : "fa-regular fa-heart"}></i>
             </button>
 
             {product.isExpress && (

@@ -5,7 +5,65 @@ import ProductCard from "../components/ProductCard.jsx";
 import products from "../Products.js";
 import { useState } from "react";
 
-const Home = () => {
+const Brand = () => {
+  const [liked, setLiked] = useState(products.map(() => false));
+  const [isShortOpen, setIsShortOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1); //use for current page and inital value 1 page
+  const [productsPerPage, setProductsPerPage] = useState(12); //use for movie can be display in per page
+  const [productCategory, setProductCategory] = useState("All");
+
+  const handleLike = (index) => {
+    const updated = [...liked]; //spard the state inital value
+    updated[index] = !updated[index]; //like value false into true and true into false, used for like and dislike wishlist
+    setLiked(updated);
+  };
+
+  // filter the product category
+  const filterProducts =
+    productCategory === "All"
+      ? products
+      : products.filter((product) => product.category === productCategory);
+
+  //ceil function return the full number
+  const totalPages = Math.ceil(products.length / productsPerPage);
+
+  //it returns the index of page
+  const startIndex = (currentPage - 1) * productsPerPage;
+
+  //it return the products par page
+  const currentProducts = filterProducts.slice(
+    startIndex,
+    startIndex + productsPerPage,
+  );
+
+  const pages = [];
+
+  // Calculate the first page number in the current group
+  const startPage = Math.floor((currentPage - 1) / 3) * 3 + 1;
+
+  for (let i = startPage; i < startPage + 3 && i <= totalPages; i++) {
+    pages.push(i);
+  }
+
+  const handlePrev = () => {
+    setCurrentPage(currentPage - 1);
+  };
+
+  const handleNext = () => {
+    setCurrentPage(currentPage + 1);
+  };
+
+  // categories array
+  const categories = [
+    "All",
+    "protein powder",
+    "Multivitamins",
+    "Specialty Supplements",
+    "Vitamins",
+    "Minerals",
+    "Antioxidants",
+  ];
+
   return (
     <>
       <ProductPath />
@@ -39,59 +97,93 @@ const Home = () => {
                 MuscleTech <span>(35 Items)</span>
               </h2>
               <div className="short_btn">
-                <button type="button">
+                <button
+                  type="button"
+                  onClick={() => setIsShortOpen(!isShortOpen)}
+                >
                   <span className="sort_label">Sort By: </span>
                   <span className="sort_value">Popularity</span>
+                  <i className="fa-solid fa-chevron-down"></i>
                 </button>
+
+                {isShortOpen && (
+                  <div className="short_open_dropdown">
+                    <p>price: low to high</p>
+                    <p>price: high to low</p>
+                    <p>rating</p>
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="product_category">
-              <button className="category_btn">All</button>
-              <button className="category_btn active">Protein Powder</button>
-              <button className="category_btn">Multivitamins</button>
-              <button className="category_btn">Specialty Supplements </button>
-              <button className="category_btn">Vitamins</button>
-              <button className="category_btn">Minerals</button>
-              <button className="category_btn">Antioxidants</button>
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  className={`category_btn ${productCategory === category ? "active" : ""}`}
+                  onClick={() => setProductCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
             </div>
 
             <div className="product_grid">
-              {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  showCartButton={false}
-                />
-              ))}
+              {currentProducts.map((product, localIndex) => {
+                const index = startIndex + localIndex;
+
+                return (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    showCartButton={false}
+                    liked={liked[index]}
+                    onWishlistToggle={() => handleLike(index)}
+                  />
+                );
+              })}
             </div>
 
             <div className="pagination">
               <button
                 type="button"
                 className="pagination_btn prev_btn"
-                disabled
+                disabled={currentPage === 1}
+                onClick={handlePrev}
               >
                 <i className="fa-solid fa-angle-left"></i>
               </button>
 
-              <button type="button" className="pagination_btn active">
-                1
-              </button>
-              <button type="button" className="pagination_btn">
-                2
-              </button>
-              <button type="button" className="pagination_btn">
-                3
-              </button>
-              <button type="button" className="pagination_btn">
-                ...
-              </button>
-              <button type="button" className="pagination_btn">
-                10
-              </button>
+              {/* Display the pages */}
+              {pages.map((page) => (
+                <button
+                  type="button"
+                  key={page}
+                  className={`pagination_btn ${currentPage === page ? "active" : ""}`}
+                  onClick={() => setCurrentPage(page)}
+                >
+                  {page}
+                </button>
+              ))}
 
-              <button className="pagination_btn next_btn">
+              {startPage + 2 < totalPages && (
+                <>
+                  <span>...</span>
+                  <button
+                    type="button"
+                    className="pagination_btn"
+                    onClick={() => setCurrentPage(totalPages)}
+                  >
+                    {totalPages}
+                  </button>
+                </>
+              )}
+
+              <button
+                className="pagination_btn next_btn"
+                onClick={handleNext}
+                disabled={currentPage === totalPages}
+              >
                 <i className="fa-solid fa-angle-right"></i>
               </button>
             </div>
@@ -159,4 +251,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default Brand;

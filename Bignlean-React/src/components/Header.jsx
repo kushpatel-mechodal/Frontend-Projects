@@ -13,9 +13,11 @@ import support from "../assets/support.svg";
 import shop from "../assets/shop.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
 
   return (
     <>
@@ -23,7 +25,7 @@ const Header = () => {
         <div className="header_container">
           {/* header left */}
           <div className="header_left">
-            <a href="/" className="header_logo">
+            <a href="/brand" className="header_logo">
               <img src={logo} alt="Bignlean" />
             </a>
 
@@ -45,19 +47,36 @@ const Header = () => {
               type="search"
               placeholder="Search for Products"
               aria-label="Search for Products"
+              onClick={() => setShowSearchDropdown(!showSearchDropdown)}
             />
+
+            {showSearchDropdown && (
+              <div className="show_dropdown">
+                <h4>History</h4>
+                <p>No recent searches</p>
+                <hr />
+                <h4>Recommanded Categories</h4>
+                <p>Sports Nutrition</p>
+                <p>Vitamins & Supplements</p>
+                <p>Health & Wellness</p>
+                <p>Fitness Shopping</p>
+                <hr />
+                <h4>Trending Products</h4>
+                <p>Unmatched Longevity Test</p>
+              </div>
+            )}
           </form>
 
           {/* header right */}
           <div className={`header_right ${menuOpen ? "menu_open" : ""} `}>
             <div className="header_actions">
-              <button
-                type="button"
+              <Link
+                to="/wishlist"
                 className="header_action"
                 aria-label="Whishlist"
               >
                 <img src={wishlist} alt="wishlist" />
-              </button>
+              </Link>
 
               <button
                 type="button"
