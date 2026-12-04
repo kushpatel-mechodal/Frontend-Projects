@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { CartPath } from "../components/ProductPath";
 import product_1 from "../assets/product_1.png";
 
@@ -141,6 +142,9 @@ const Cart = () => {
                         +
                       </button>
                     </div>
+                    <Link to="/compare" className="compare_btn">
+                      Compare
+                    </Link>
                   </div>
                   <button className="cart_delete_btn" type="button">
                     <i className="fa-solid fa-trash"></i>

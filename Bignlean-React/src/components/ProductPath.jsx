@@ -33,3 +33,17 @@ export const CartPath = () => {
     </div>
   );
 };
+
+export const ComparePath = () => {
+  return (
+    <div className="product_path">
+      <a href="../../index.html">Home</a>
+      <span>/</span>
+      <a href="#">Category Name</a>
+      <span>/</span>
+      <a href="#">Product Name</a>
+      <span>/</span>
+      <span className="active">Comparison</span>
+    </div>
+  );
+};

@@ -25,7 +25,7 @@ const Brand = () => {
       : products.filter((product) => product.category === productCategory);
 
   //ceil function return the full number
-  const totalPages = Math.ceil(products.length / productsPerPage);
+  const totalPages = Math.ceil(filterProducts.length / productsPerPage);
 
   //it returns the index of page
   const startIndex = (currentPage - 1) * productsPerPage;
