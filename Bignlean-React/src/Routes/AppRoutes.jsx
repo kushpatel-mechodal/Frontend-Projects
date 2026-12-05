@@ -8,6 +8,7 @@ import Brand from "../pages/Brand.jsx";
 import WishList from "../pages/WishList.jsx";
 import Cart from "../pages/Cart.jsx";
 import Compare from "../pages/Compare.jsx";
+import Blog from "../pages/Blog.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -16,6 +17,7 @@ const router = createBrowserRouter(
       <Route path="/wishlist" element={<WishList />} />
       <Route path="/cart" element={<Cart />} />
       <Route path="/compare" element={<Compare />} />
+      <Route path="/blog" element={<Blog />} />
     </Route>,
   ),
 );

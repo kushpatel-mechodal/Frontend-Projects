@@ -14,6 +14,7 @@ import shop from "../assets/shop.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
+import Blog from "../pages/Blog.jsx";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -138,10 +139,10 @@ const Header = () => {
               <span>Offer</span>
             </a>
 
-            <a href="#" className="category_nav_item">
+            <Link to="/blog" className="category_nav_item">
               <img src={blog} alt="blog" />
               <span>Blog</span>
-            </a>
+            </Link>
 
             <a href="#" className="category_nav_item">
               <img src={support} alt="support" />

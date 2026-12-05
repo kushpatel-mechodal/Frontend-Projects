@@ -47,3 +47,13 @@ export const ComparePath = () => {
     </div>
   );
 };
+
+export const BlogPath = () => {
+  return (
+    <div className="product_path">
+      <a href="../../index.html">Home</a>
+      <span>/</span>
+      <span className="active">Blogs</span>
+    </div>
+  );
+};
